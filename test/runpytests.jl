@@ -198,3 +198,17 @@ end
     array = pyconvert(AwkwardArray.UnionArray, py_array)
     @test array isa AwkwardArray.UnionArray
 end
+
+@testset "convert Python iterable to Julia" begin
+    py_array = pyimport("awkward").Array([[1.1, 2.2, 3.3], [], [4.4, 5.5]])
+    array = convert(PyIterable{Any}(py_array))
+    @test array isa AwkwardArray.ListOffsetArray
+    @test array == [[1.1, 2.2, 3.3], [], [4.4, 5.5]]
+end
+
+@testset "pass converted Python array to Julia function" begin
+    f1(x::AwkwardArray.Content) = x
+    py_array = pyimport("awkward").Array([[1.1, 2.2, 3.3], [], [4.4, 5.5]])
+    array = f1(pyconvert(AwkwardArray.ListOffsetArray, py_array))
+    @test array isa AwkwardArray.ListOffsetArray
+end
