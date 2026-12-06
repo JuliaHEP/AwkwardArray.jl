@@ -5,6 +5,7 @@ Main module for `AwkwardArray.jl` -- an implementation of the Awkward Array data
 module AwkwardArray
 
 import JSON
+import Dates
 import Tables
 
 include("./all_implementations.jl")

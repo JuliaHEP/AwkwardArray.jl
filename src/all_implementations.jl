@@ -357,10 +357,10 @@ function check_primitive_type(ITEM)
         primitive = "complex64"
     elseif ITEM == Complex{Float64}
         primitive = "complex128"
-    # elseif ITEM <: Dates.DateTime     # FIXME
-    #     primitive = "datetime64"
-    # elseif ITEM <: Dates.TimePeriod   # FIXME
-    #     primitive = "timedelta64"
+    elseif ITEM <: Dates.DateTime
+        primitive = "datetime64"
+    elseif ITEM <: Dates.TimePeriod
+        primitive = "timedelta64"
     else
         primitive = "unknown"
     end
@@ -5167,10 +5167,10 @@ function from_buffers(
             data = reinterpret(Complex{Float32}, buffer)
         elseif primitive == "complex128"
             data = reinterpret(Complex{Float64}, buffer)
-            # elseif primitive == "datetime64"
-            #     FIXME: Dates.DateTime
-            # elseif primitive == "timedelta64"
-            #     FIXME: Dates.TimePeriod
+        elseif primitive == "datetime64"
+            data = reinterpret(Dates.DateTime, buffer)
+        elseif primitive == "timedelta64"
+            data = reinterpret(Dates.TimePeriod, buffer)
         else
             error(
                 "unrecognized \"primitive\": $(repr(primitive)) in \"class\": \"$class\" node",
